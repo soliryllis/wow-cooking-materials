@@ -6,7 +6,7 @@
 main{max-width:1050px;margin:auto}header{margin-bottom:24px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.15em}h1{font-size:clamp(28px,5vw,40px);margin:6px 0}h2{font-size:21px;margin:0 0 14px}p{color:var(--muted);margin:0}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}input[type=search]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0d1721;color:var(--text);font:inherit}button,.source{border:1px solid var(--line);border-radius:10px;background:#22374b;color:var(--text);padding:10px 14px;font:inherit;text-decoration:none;cursor:pointer}button:hover,.source:hover{border-color:var(--gold)}
 .progress{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:8px 2px}.track{height:6px;background:#0c141d;border-radius:9px;overflow:hidden;margin-bottom:24px}.bar{height:100%;width:0;background:var(--gold);transition:width .2s}
-.group{margin:24px 0 30px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item{border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,#1c2c3d,#172331);padding:14px;min-width:0}.item.done{opacity:.58}.item.done .name{text-decoration:line-through}.itemtop{display:flex;align-items:flex-start;gap:9px}.item input{accent-color:var(--gold);width:18px;height:18px;margin:3px 0 0;flex:none}.name{font-weight:700;flex:1}.cat{font-size:11px;color:var(--blue);background:#263d53;border-radius:20px;padding:2px 8px;white-space:nowrap}.recipes{border-top:1px solid #34475b;margin-top:12px;padding-top:10px;display:grid;gap:8px}.recipe{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#dbe7f3;font-size:13px}.recipe a,.itemlink{color:var(--gold);text-decoration:none;white-space:nowrap}.recipe a:hover,.itemlink:hover{text-decoration:underline}.req{display:block;color:var(--muted);font-size:12px;margin-top:2px}.none{color:var(--muted);font-size:13px}
+.group{margin:24px 0 30px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item{border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,#1c2c3d,#172331);padding:14px;min-width:0}.item.done{opacity:.58}.item.done .name{text-decoration:line-through}.itemtop{display:flex;align-items:flex-start;gap:9px}.item input{accent-color:var(--gold);width:18px;height:18px;margin:3px 0 0;flex:none}.name{font-weight:700;flex:1}.cat{font-size:11px;color:var(--blue);background:#263d53;border-radius:20px;padding:2px 8px;white-space:nowrap}.recipes{border-top:1px solid #34475b;margin-top:12px;padding-top:10px;display:grid;gap:8px}.recipe{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#dbe7f3;font-size:13px}.recipe a,.itemlink{color:var(--gold);text-decoration:none;white-space:nowrap}.recipe a:hover,.itemlink:hover{text-decoration:underline}.req{display:block;color:var(--muted);font-size:12px;margin-top:2px}.effect{display:inline-flex;margin-top:6px;padding:3px 8px;border-radius:7px;background:#3b3425;border:1px solid #75613a;color:#f3d48d;font-size:11px;font-weight:700;white-space:nowrap}.none{color:var(--muted);font-size:13px}
 footer{margin-top:28px;color:var(--muted);font-size:12px}footer a{color:var(--blue)}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){body{padding:22px 12px 44px}.grid{grid-template-columns:1fr}.item{padding:13px}}
 </style></head><body><main>
@@ -14,28 +14,63 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}footer a{color:var(--bl
 <div class="tools"><input id="search" type="search" placeholder="搜尋材料或食譜…"><button id="reset">清除勾選</button><a class="source" href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead 烹飪技能 ↗</a></div>
 <div class="progress"><span id="count">已收集 0 / 13</span><span id="pct">0%</span></div><div class="track"><div class="bar" id="bar"></div></div>
 <div id="groups"></div>
-<footer>食譜對照依《魔獸世界：永恆》烹飪資料整理；配方可能因伺服器版本調整。<br>資料參考：<a href="https://theforeverera.com/zh-tw/recipes/cooking/" target="_blank" rel="noopener">The Forever Era 全部烹飪配方</a>、<a href="https://theforeverera.com/zh-tw/guides/professions/cooking/" target="_blank" rel="noopener">烹飪 1–300 指南</a>、<a href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead Forever</a>。</footer>
+<footer>食譜與 Well Fed 效果依 WoW Forever 2026/12/4 烹飪指南整理；食物效果需坐下連續進食 10 秒取得，通常持續 15 分鐘。部分配方可能需要鐵製烤爐。<br>資料參考：<a href="https://classicwowforever.com/professions/cooking/" target="_blank" rel="noopener">WoW Forever 烹飪指南（食物效果與配方）</a>、<a href="https://theforeverera.com/zh-tw/recipes/cooking/" target="_blank" rel="noopener">The Forever Era 全部烹飪配方</a>、<a href="https://theforeverera.com/zh-tw/guides/professions/cooking/" target="_blank" rel="noopener">烹飪 1–300 指南</a>、<a href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead Forever</a>。</footer>
 </main>
 <script>
 const data=[
 {group:"肉類",items:[
-{name:"海龜肉",recipes:[["海龜湯","1×海龜肉＋1×舒心草","175"],["美味烏龜燉肉","3×海龜肉＋3×舒心草","275"]]},
-{name:"鹿肉",recipes:[["瘦鹿肉","1×鹿肉＋4×甜香料（製作 2 份）","110"],["美味鹿肉小漢堡","2×鹿肉＋3×辣椒","225"],["清蒸鹿肉排","3×鹿肉＋4×舒心草","275"],["淨化燉肉","1×鹿肉＋1×巨蛋＋1×淨化魔花（Forever 新增）","版本配方"]]},
-{name:"大塊的熊肉",recipes:[["大塊的熊排","1×大塊的熊肉＋1×辣椒","110"],["熊胸肉","2×大塊的熊肉＋3×辣椒","175"],["熊肉普切塔","3×大塊的熊肉＋3×舒心草","275"]]},
-{name:"紅狼肉",recipes:[["熱狼排","1×紅狼肉＋1×辣椒","175"],["胡椒側腹肉排","3×紅狼肉＋3×舒心草","275"]]},
-{name:"虎肉",recipes:[["叢林大雜燴","1×虎肉＋1×清涼的泉水＋2×新鮮的紅蘋果（製作 2 份）","175"],["迅擊肉排","3×虎肉＋2×舒心草","275"]]},
-{name:"蝙蝠肉翅",recipes:[["香脆蝙蝠翅","1×蝙蝠肉翅＋1×甜香料","1"],["蝙蝠燉肉","3×蝙蝠肉翅＋2×舒心草","275"]]}
+{name:"海龜肉",recipes:[
+["舒心龜肉湯（Soothing Turtle Bisque）","海龜肉＋舒心草","175","+5 耐力"],
+["香煎海龜燉肉（Savory Turtle Stew）","3×海龜肉＋3×舒心草","275","+20 耐力"]
+]},
+{name:"鹿肉",recipes:[
+["瘦鹿肉（Lean Venison）","1×鹿肉＋4×甜香料（製作 2 份）","110","+5 力量"],
+["鹿肉小漢堡（Savory Stag Sliders）","2×鹿肉＋3×辣椒","225","+15 力量"],
+["蒸鹿排（Steaming Stag Steak）","3×鹿肉＋4×舒心草","275","+20 力量"]
+]},
+{name:"大塊的熊肉",recipes:[
+["大熊排（Big Bear Steak）","1×大塊的熊肉＋1×辣椒","110","+3 力量"],
+["熊胸肉（Bear Brisket）","2×大塊的熊肉＋3×辣椒","175","+10 力量"],
+["熊肉普切塔（Bear Bruscitti）","3×大塊的熊肉＋3×舒心草","275","+20 力量"]
+]},
+{name:"紅狼肉",recipes:[
+["熱狼肋排（Hot Wolf Ribs）","紅狼肉＋辣椒","175","+10 敏捷"],
+["胡椒側腹肉排（Flank au Poivre）","3×紅狼肉＋3×舒心草","275","+20 敏捷"]
+]},
+{name:"虎肉",recipes:[
+["叢林燉肉（Jungle Stew）","虎肉＋清涼的泉水＋新鮮的紅蘋果","175","+15 敏捷"],
+["迅擊肉排（Swiftstrike Steak）","3×虎肉＋2×舒心草","275","+20 敏捷"]
+]},
+{name:"蝙蝠肉翅",recipes:[
+["香脆蝙蝠翅（Crispy Bat Wing）","1×蝙蝠肉翅＋1×甜香料","1","+1 智力"],
+["蝙蝠肉焗烤（Bat Hachee）","3×蝙蝠肉翅＋2×舒心草","275","+20 智力"]
+]}
 ]},
 {group:"海鮮類",items:[
-{name:"美味的蚌肉",recipes:[["幽坑城蚌肉雜燴","2×美味的蚌肉＋1×辣椒＋1×冰鎮牛奶（製作 2 份）","225"],["蚌肉扁麵","3×美味的蚌肉＋4×舒心草","275"]]},
-{name:"黑爪龍蝦",recipes:[["燉龍蝦","1×黑爪龍蝦＋1×清涼的泉水","275"]]},
-{name:"生鮮冬魷魚",recipes:[["烤魷魚","1×生鮮的冬魷魚＋1×舒心草","240"]]}
+{name:"美味的蚌肉",recipes:[
+["巨蚌燴肉（Giant Clam Scorcho）","美味的蚌肉＋辣椒","225","+10 耐力"],
+["蚌肉扁麵（Clam Linguine）","3×美味的蚌肉＋4×舒心草","275","僅恢復生命值"]
+]},
+{name:"黑爪龍蝦",recipes:[
+["燉龍蝦（Lobster Stew）","1×黑爪龍蝦＋1×清涼的泉水","275","+28 法術傷害"]
+]},
+{name:"生鮮冬魷魚",recipes:[
+["烤魷魚（Grilled Squid）","1×生鮮冬魷魚＋1×舒心草","240","+1% 暴擊率"]
+]}
 ]},
 {group:"魚類",items:[
-{name:"新鮮的白鱗鮭魚",recipes:[["烤鮭魚","1×新鮮的白鱗鮭魚＋1×舒心草","275"]]},
-{name:"新鮮的大魚",recipes:[["大魚片","1×新鮮的大魚＋1×辣椒＋1×舒心草","275"]]},
-{name:"新鮮的陽鱗鮭魚",recipes:[["水煮陽鱗鮭魚","1×新鮮的陽鱗鮭魚","250"]]},
-{name:"新鮮的夏日鱸魚",recipes:[["煙燻鱸魚","1×新鮮的夏日鱸魚＋2×辣椒","240"]]}
+{name:"新鮮的白鱗鮭魚",recipes:[
+["烤鮭魚（Baked Salmon）","1×新鮮的白鱗鮭魚＋1×舒心草","275","+28 法術傷害"]
+]},
+{name:"新鮮的大魚",recipes:[
+["大魚排（Mightfish Steak）","1×新鮮的大魚＋辣椒＋舒心草","275","+40 攻擊強度"]
+]},
+{name:"新鮮的陽鱗鮭魚",recipes:[
+["水煮陽鱗鮭魚（Poached Sunscale Salmon）","1×新鮮的陽鱗鮭魚","250","+40 攻擊強度"]
+]},
+{name:"新鮮的夏日鱸魚",recipes:[
+["煙燻鱸魚（Hot Smoked Bass）","1×新鮮的夏日鱸魚＋2×辣椒","240","+1% 暴擊率"]
+]}
 ]}
 ];
 const groups=document.querySelector('#groups');
@@ -44,8 +79,8 @@ data.forEach((g,gi)=>{
  const section=document.createElement('section');section.className='group';section.innerHTML='<h2>'+g.group+' <span style="color:#91c9ef;font-size:13px;font-weight:400">· '+g.items.length+' 項</span></h2><div class="grid"></div>';
  const grid=section.querySelector('.grid');
  g.items.forEach((it,ii)=>{
-  const card=document.createElement('article');card.className='item';card.dataset.search=(it.name+' '+it.recipes.map(x=>x[0]+' '+x[1]).join(' ')).toLowerCase();
-  card.innerHTML='<div class="itemtop"><input type="checkbox" aria-label="已收集 '+it.name+'"><span class="name">'+it.name+'</span><span class="cat">'+g.group+'</span></div><div class="recipes">'+it.recipes.map(r=>'<div class="recipe"><div><strong>'+r[0]+'</strong><span class="req">'+r[1]+' · 烹飪 '+r[2]+'</span></div><a href="'+wow(r[0])+'" target="_blank" rel="noopener">查食譜 ↗</a></div>').join('')+'</div><div style="margin-top:10px"><a class="itemlink" href="'+wow(it.name)+'" target="_blank" rel="noopener">查材料 ↗</a></div>';
+  const card=document.createElement('article');card.className='item';card.dataset.search=(it.name+' '+it.recipes.map(x=>x[0]+' '+x[1]+' '+x[3]).join(' ')).toLowerCase();
+  card.innerHTML='<div class="itemtop"><input type="checkbox" aria-label="已收集 '+it.name+'"><span class="name">'+it.name+'</span><span class="cat">'+g.group+'</span></div><div class="recipes">'+it.recipes.map(r=>'<div class="recipe"><div><strong>'+r[0]+'</strong><span class="req">'+r[1]+' · 烹飪 '+r[2]+'</span><span class="effect">'+r[3]+'</span></div><a href="'+wow(r[0])+'" target="_blank" rel="noopener">查食譜 ↗</a></div>').join('')+'</div><div style="margin-top:10px"><a class="itemlink" href="'+wow(it.name)+'" target="_blank" rel="noopener">查材料 ↗</a></div>';
   const cb=card.querySelector('input');const key='wow-cook-'+it.name;cb.checked=localStorage.getItem(key)==='1';cb.addEventListener('change',()=>{localStorage.setItem(key,cb.checked?'1':'0');card.classList.toggle('done',cb.checked);update()});card.classList.toggle('done',cb.checked);grid.append(card);
  });groups.append(section);
 });
