@@ -130,6 +130,95 @@ const alchemyGroups = [
 {group:"秘法／神聖抗性",items:[["Greater Arcane Protection Potion","吸收秘法傷害"],["Arcane Protection Potion","吸收秘法傷害"],["Greater Holy Protection Potion","吸收神聖傷害"],["Holy Protection Potion","吸收神聖傷害"]]},
 {group:"功能／控制免疫",items:[["Limited Invulnerability Potion","短時間免疫物理攻擊"],["Swiftness Potion","提高移動速度"],["Free Action Potion","免疫昏迷、定身與減速"],["Living Action Potion","解除並短暫免疫控制"],["Invisibility Potion","隱形"],["Lesser Invisibility Potion","短暫隱形"],["Dreamless Sleep Potion","沉睡恢復生命與法力"],["Restorative Potion","解除多種負面效果"],["Purification Potion","解除毒素／疾病等效果"],["Swim Speed Potion","提高游泳速度"],["Potion of Elemental Purging","元素特殊效果"],["Potion of Winterspring Shrouding","特殊隱蔽效果"]]}
 ];
+
+// 中文名稱與材料：配方依 WoW Forever 客戶端資料整理；材料名稱使用繁體中文
+const alchemyInfo={
+"Elixir of Greater Strength":["巨人藥劑","太陽草 ×1、格羅姆之血 ×1、水晶瓶 ×1"],
+"Elixir of the Grizzly":["灰熊藥劑","格羅姆之血 ×3、盲目草 ×1、水晶瓶 ×1"],
+"Elixir of the Mongoose":["貓鼬藥劑","山鼠草 ×2、瘟疫花 ×2、水晶瓶 ×1"],
+"Elixir of Greater Agility":["強效敏捷藥劑","太陽草 ×1、金棘草 ×1、水晶瓶 ×1"],
+"Elixir of Cunning":["狡詐藥劑","夢葉草 ×3、格羅姆之血 ×2、水晶瓶 ×1"],
+"Elixir of Greater Intellect":["強效智力藥劑","盲目草 ×1、卡德加的鬍鬚 ×1、水晶瓶 ×1"],
+"Elixir of Intellect":["智力藥劑","卡德加的鬍鬚 ×3、鉛瓶 ×1"],
+"Elixir of Lesser Intellect":["次級智力藥劑","皇血草 ×3、鉛瓶 ×1"],
+"Elixir of the Owl":["梟之藥劑","夢葉草 ×4、山鼠草 ×2、灌魔之瓶 ×1"],
+"Elixir of Greater Spirit":["強效精神藥劑","阿薩斯之淚 ×3、紫蓮花 ×2、水晶瓶 ×1"],
+"Elixir of Sages":["賢者藥劑","夢葉草 ×4、黃金參 ×2、灌魔之瓶 ×1"],
+"Elixir of the Whale":["鯨魚藥劑","夢葉草 ×3、格羅姆之血 ×1、水晶瓶 ×1"],
+"Elixir of the Phalanx":["方陣藥劑","黃金參 ×2、太陽草 ×4、水晶瓶 ×1"],
+"Elixir of Greater Fortitude":["強效堅韌藥劑","太陽草 ×4、水晶瓶 ×1"],
+"Elixir of Fortitude":["堅韌藥劑","金棘草 ×4、鉛瓶 ×1"],
+"Elixir of Lesser Fortitude":["次級堅韌藥劑","野鋼花 ×1、金棘草 ×1、鉛瓶 ×1"],
+"Elixir of Minor Fortitude":["初級堅韌藥劑","地根草 ×2、寧神花 ×1、空瓶 ×1"],
+"Elixir of Greater Defense":["強效防禦藥劑","石鱗魚油 ×2、太陽草 ×1、水晶瓶 ×1"],
+"Elixir of Minor Force":["初級蠻力藥劑","銀葉草 ×1、空瓶 ×1"],
+"Gift of Arthas":["阿薩斯的禮物","阿薩斯之淚 ×1、盲目草 ×1、水晶瓶 ×1"],
+"Elixir of Fire Power":["火焰之力藥劑","火焰之油 ×2、皇血草 ×1、鉛瓶 ×1"],
+"Elixir of Holy Power":["神聖之力藥劑","火焰之油 ×3、火焰花 ×3、水晶瓶 ×1"],
+"Elixir of Frost Power":["冰霜之力藥劑","冬刺草 ×2、卡德加的鬍鬚 ×1、鉛瓶 ×1"],
+"Elixir of Shadow Power":["暗影之力藥劑","幽靈菇 ×3、水晶瓶 ×1"],
+"Elixir of Nature Power":["自然之力藥劑","黃金參 ×4、太陽草 ×2、水晶瓶 ×1"],
+"Greater Arcane Elixir":["強效秘法藥劑","夢葉草 ×3、山鼠草 ×1、水晶瓶 ×1"],
+"Arcane Elixir":["秘法藥劑","盲目草 ×1、金棘草 ×1、水晶瓶 ×1"],
+"Lesser Arcane Elixir":["次級秘法藥劑","皇血草 ×4、鉛瓶 ×1"],
+"Greater Cleric's Elixir":["強效牧師藥劑","阿薩斯之淚 ×3、紫蓮花 ×1、水晶瓶 ×1"],
+"Greater Mageblood Elixir":["強效法師之血藥劑","盲目草 ×3、阿薩斯之淚 ×2、水晶瓶 ×1"],
+"Mageblood Elixir":["法師之血藥劑","夢葉草 ×1、瘟疫花 ×2、水晶瓶 ×1"],
+"Lesser Mageblood Elixir":["次級法師之血藥劑","皇血草 ×3、空瓶 ×1"],
+"Minor Mageblood Elixir":["初級法師之血藥劑","魔皇草 ×2、空瓶 ×1"],
+"Elixir of Wicked Regeneration":["邪惡再生藥劑","黃金參 ×3、夢葉草 ×2、水晶瓶 ×1"],
+"Troll's Blood Elixir":["巨魔之血藥劑","活根草 ×1、跌打草 ×1、鉛瓶 ×1"],
+"Flask of the Titans":["泰坦精煉藥劑","格羅姆之血 ×30、石鱗魚油 ×10、黑蓮花 ×1、水晶瓶 ×1"],
+"Flask of Supreme Power":["超級能量精煉藥劑","夢葉草 ×30、山鼠草 ×10、黑蓮花 ×1、水晶瓶 ×1"],
+"Flask of Distilled Wisdom":["智慧精煉藥劑","夢葉草 ×30、冰蓋草 ×10、黑蓮花 ×1、水晶瓶 ×1"],
+"Flask of Chromatic Resistance":["多重抗性精煉藥劑","冰蓋草 ×30、山鼠草 ×10、黑蓮花 ×1、水晶瓶 ×1"],
+"Flask of Petrification":["石化精煉藥劑","石鱗魚油 ×30、山鼠草 ×10、黑蓮花 ×1、水晶瓶 ×1"],
+"Flask of Natural Accuracy":["自然精準精煉藥劑","死亡蓮花 ×1、惡魔之智 ×12、黃金參 ×9、灌魔之瓶 ×1"],
+"Flask of Natural Aggression":["自然侵略精煉藥劑","死亡蓮花 ×1、惡魔之智 ×18、山鼠草 ×6、灌魔之瓶 ×1"],
+"Flask of Natural Precision":["自然精確精煉藥劑","死亡蓮花 ×1、母葉草 ×12、夢葉草 ×9、灌魔之瓶 ×1"],
+"Flask of Natural Swiftness":["自然迅捷精煉藥劑","死亡蓮花 ×1、母葉草 ×18、冰蓋草 ×6、灌魔之瓶 ×1"],
+"Major Spellblasting Potion":["強效法術爆發藥水","夢葉草 ×2、山鼠草 ×1、灌魔之瓶 ×1"],
+"Major Frenzy Potion":["強效狂亂藥水","瘟疫花 ×3、盲目草 ×2、灌魔之瓶 ×1"],
+"Mighty Rage Potion":["極效怒氣藥水","格羅姆之血 ×3、水晶瓶 ×1"],
+"Caustic Smog Potion":["腐蝕煙霧藥水","幽靈菇 ×2、墓地苔 ×2、水晶瓶 ×1"],
+"Potion of Venomous Blood":["毒血藥水","格羅姆之血 ×3、瘟疫花 ×2、水晶瓶 ×1"],
+"Dragonfire Potion":["龍火藥水","山鼠草 ×2、火焰花 ×2、水晶瓶 ×1"],
+"Potion of Demon Slaying":["屠魔藥劑","格羅姆之血 ×1、幽靈菇 ×1、水晶瓶 ×1"],
+"Potion of Beast Slaying":["屠獸藥劑","格羅姆之血 ×2、瘟疫花 ×2、灌魔之瓶 ×1"],
+"Major Discolored Healing Potion":["極效變色治療藥水","水晶瓶 ×1、瘟疫花 ×1、魚人眼球 ×1"],
+"Major Mender's Potion":["極效治療藥水","夢葉草 ×3、太陽草 ×1、灌魔之瓶 ×1"],
+"Major Mana Potion":["極效法力藥水","夢葉草 ×2、冰蓋草 ×2、灌魔之瓶 ×1"],
+"Superior Mana Potion":["特效法力藥水","太陽草 ×2、盲目草 ×2、水晶瓶 ×1"],
+"Greater Mana Potion":["強效法力藥水","太陽草 ×1、盲目草 ×1、水晶瓶 ×1"],
+"Mana Potion":["法力藥水","荊棘藻 ×1、皇血草 ×1、鉛瓶 ×1"],
+"Minor Mana Potion":["初級法力藥水","魔皇草 ×1、寧神花 ×1、空瓶 ×1"],
+"Lesser Mana Potion":["次級法力藥水","魔皇草 ×1、荊棘藻 ×1、空瓶 ×1"],
+"Major Rejuvenation Potion":["極效活力藥水","黑蓮花 ×1、夢葉草 ×1、冰蓋草 ×1、水晶瓶 ×1"],
+"Greater Stoneshield Potion":["強效石盾藥水","石鱗魚油 ×3、瑟銀礦 ×1、水晶瓶 ×1"],
+"Greater Fire Protection Potion":["強效火焰防護藥水","元素之火 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Fire Protection Potion":["火焰防護藥水","小火焰之囊 ×1、火焰之油 ×1、鉛瓶 ×1"],
+"Greater Frost Protection Potion":["強效冰霜防護藥水","元素之水 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Frost Protection Potion":["冰霜防護藥水","冬刺草 ×1、卡德加的鬍鬚 ×1、鉛瓶 ×1"],
+"Greater Nature Protection Potion":["強效自然防護藥水","元素之土 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Nature Protection Potion":["自然防護藥水","活根草 ×1、荊棘藻 ×1、鉛瓶 ×1"],
+"Greater Shadow Protection Potion":["強效暗影防護藥水","暗影之油 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Shadow Protection Potion":["暗影防護藥水","墓地苔 ×1、皇血草 ×1、鉛瓶 ×1"],
+"Greater Arcane Protection Potion":["強效秘法防護藥水","夢境之塵 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Arcane Protection Potion":["秘法防護藥水","卡德加的鬍鬚 ×1、紫蓮花 ×1、水晶瓶 ×1"],
+"Greater Holy Protection Potion":["強效神聖防護藥水","元素之氣 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Holy Protection Potion":["神聖防護藥水","跌打草 ×1、雨燕草 ×1、空瓶 ×1"],
+"Limited Invulnerability Potion":["有限無敵藥水","盲目草 ×2、幽靈菇 ×1、水晶瓶 ×1"],
+"Swiftness Potion":["迅捷藥水","雨燕草 ×1、石南草 ×1、空瓶 ×1"],
+"Free Action Potion":["自由行動藥水","黑口魚油 ×2、荊棘藻 ×1、鉛瓶 ×1"],
+"Living Action Potion":["活力行動藥水","冰蓋草 ×2、山鼠草 ×2、野性之心 ×2、水晶瓶 ×1"],
+"Dreamless Sleep Potion":["昏睡藥水","紫蓮花 ×3、水晶瓶 ×1"],
+"Restorative Potion":["恢復藥水","元素之土 ×1、金棘草 ×1、水晶瓶 ×1"],
+"Swim Speed Potion":["速游藥水","雨燕草 ×1、黑口魚油 ×1、空瓶 ×1"],
+"Potion of Elemental Purging":["元素淨化藥水","火焰花 ×2、冬刺草 ×2、水晶瓶 ×1"],
+"Greater Fire Protection Potion":["強效火焰防護藥水","元素之火 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Greater Frost Protection Potion":["強效冰霜防護藥水","元素之水 ×1、夢葉草 ×1、水晶瓶 ×1"]
+};
+
 function renderConsumables(title,desc,groups,kind){
  const root=document.createElement('section');root.className='group';
  root.innerHTML='<h2>'+title+'</h2><p style="margin:-6px 0 14px;color:var(--muted)">'+desc+'</p><div class="consumableGroups"></div>';
@@ -140,8 +229,9 @@ function renderConsumables(title,desc,groups,kind){
   const grid=sec.querySelector('.grid');
   g.items.forEach(it=>{
    const card=document.createElement('article');card.className='item';
-   card.dataset.search=(it[0]+' '+it[1]+' '+g.group+' '+kind).toLowerCase();
-   card.innerHTML='<div class="itemtop"><span class="name">'+it[0]+'</span><span class="cat">'+kind+'</span></div><div class="recipes"><div class="recipe"><div><strong>'+it[1]+'</strong></div><a href="'+wow(it[0])+'" target="_blank" rel="noopener">查 Wowhead ↗</a></div></div>';
+   const detail=alchemyInfo[it[0]];const displayName=(kind==='鍊金'&&detail)?detail[0]:it[0];const mats=(kind==='鍊金'&&detail)?detail[1]:'材料資料待補';
+   card.dataset.search=(it[0]+' '+displayName+' '+mats+' '+it[1]+' '+g.group+' '+kind).toLowerCase();
+   card.innerHTML='<div class="itemtop"><span class="name">'+displayName+'</span><span class="cat">'+kind+'</span></div><div class="recipes"><div class="recipe"><div><strong>'+it[1]+'</strong><span class="req">'+it[0]+'</span><span class="req">材料：'+mats+'</span></div><a href="'+wow(it[0])+'" target="_blank" rel="noopener">查 Wowhead ↗</a></div></div>';
    grid.append(card);
   });
   holder.append(sec);
