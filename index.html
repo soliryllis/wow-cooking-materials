@@ -87,41 +87,26 @@ data.forEach((g,gi)=>{
 
 // 藥劑依效果分類；同一藥劑可有多個屬性標籤
 const elixirGroups=[
-{group:"力量",items:[
-["初級力量藥劑","力量 +4","Lv.1"],["增長藥劑","力量 +8","Lv.8"],["巨魔之力藥劑","力量 +8","Lv.20"],["強效力量藥劑","力量 +25","Lv.48"],["蠻力藥劑","力量 +18、耐力 +18","Lv.45"],["灰熊藥劑","力量 +25、暴擊 +2%","Lv.55"]
-]},
-{group:"敏捷",items:[
-["初級敏捷藥劑","敏捷 +4","Lv.2"],["次級敏捷藥劑","敏捷 +8","Lv.18"],["敏捷藥劑","敏捷 +15","Lv.27"],["強效敏捷藥劑","敏捷 +25","Lv.38"],["貓鼬藥劑","敏捷 +25、暴擊 +2%","Lv.46"]
-]},
-{group:"智力",items:[
-["次級智力藥劑","智力 +6","Lv.25"],["智力藥劑","智力 +10","Lv.45"],["強效聰穎藥劑","智力 +25","Lv.37"],["梟之藥劑","智力 +25、暴擊 +2%","Lv.55"],["狡詐藥劑","敏捷 +25、智力 +25","Lv.55"]
-]},
-{group:"精神",items:[
-["次級精神藥劑","精神 +6","Lv.25"],["精神藥劑","精神 +10","Lv.45"],["強效精神藥劑","精神 +18","Lv.55"],["賢者藥劑","精神 +25、暴擊 +2%","Lv.55"],["鯨魚藥劑","精神 +25、暴擊 +2%","Lv.55"]
-]},
-{group:"攻擊強度",items:[
-["蒸餾烈焰之水","近戰攻擊強度 +35","Lv.45"],["冬泉火酒","近戰攻擊強度 +35","Lv.45"]
-]},
-{group:"法術傷害／屬性傷害",items:[
-["初級秘法藥劑","法術傷害 +5","Lv.1"],["次級秘法藥劑","法術傷害 +15","Lv.25"],["秘法藥劑","法術傷害 +20","Lv.37"],["強效秘法藥劑","法術傷害 +35","Lv.47"],["暗影之力藥劑","暗影法術傷害 +40","Lv.40"],["火焰之力藥劑","火焰法術傷害 +10","Lv.18"],["冰霜之力藥劑","冰霜法術傷害 +15","Lv.28"],["自然之力藥劑","自然法術傷害 +40","Lv.55"],["神聖之力藥劑","神聖法術傷害 +40","Lv.40"]
-]},
-{group:"治療效果",items:[
-["次級牧師藥劑","治療效果 +15","Lv.25"],["牧師藥劑","治療效果 +30","Lv.45"],["強效牧師藥劑","治療效果 +50","Lv.55"]
-]},
-{group:"生命上限／護甲",items:[
-["初級堅韌藥劑","生命上限 +27","Lv.2"],["次級堅韌藥劑","生命上限 +120","Lv.25"],["堅韌藥劑","生命上限 +200","Lv.45"],["強效堅韌藥劑","生命上限 +400","Lv.55"],["強效防禦藥劑","護甲 +450","Lv.43"],["方陣藥劑","生命上限 +400、護甲 +500","Lv.55"]
-]},
-{group:"法力／生命恢復",items:[
-["初級法師之血藥劑","每 5 秒恢復法力 +3","Lv.5"],["次級法師之血藥劑","每 5 秒恢復法力 +6","Lv.25"],["法師之血藥劑","每 5 秒恢復法力 +12","Lv.40"],["強效法師之血藥劑","每 5 秒恢復法力 +20","Lv.55"],["邪惡再生藥劑","每 5 秒恢復法力 +10、生命 +9","Lv.55"],["微弱巨魔之血藥水","每 5 秒恢復生命 +2","Lv.8"],["強效巨魔之血藥水","每 5 秒恢復生命 +6","Lv.25"],["巨魔之血藥劑","每 5 秒恢復生命 +12","Lv.35"]
-]},
-{group:"其他效果",items:[
-["次級防禦藥劑","護甲 +50","Lv.16"],["防禦藥劑","護甲 +150","Lv.26"],["次級水下呼吸藥劑","水下呼吸","Lv.18"],["諾格弗格藥劑","隨機變身／緩降等效果","Lv.藥劑"],["阿薩斯之禮","暗影抗性 +10；有機率使敵人受到傷害提高","Lv.38"],["微效力量藥劑","物理傷害 +?（效果依物品版本）","Lv.1"]
-]}
+{group:"力量",items:[["Juju Power","力量 +30（與強效力量藥劑不疊加）"],["Elixir of Greater Strength","力量 +25"],["Elixir of the Grizzly","力量 +25、暴擊 +2%"]]},
+{group:"敏捷",items:[["Elixir of the Mongoose","敏捷 +25、暴擊 +2%"],["Elixir of Greater Agility","敏捷 +25"],["Elixir of Cunning","敏捷 +25"]]},
+{group:"暴擊率 +2%",items:[["Elixir of the Mongoose","敏捷 +25、暴擊 +2%"],["Elixir of the Grizzly","力量 +25、暴擊 +2%"],["Elixir of the Owl","智力 +25、暴擊 +2%"],["Elixir of Sages","智力 +18、精神 +18、暴擊 +2%"],["Elixir of the Whale","耐力 +18、精神 +18、暴擊 +2%"]]},
+{group:"攻擊強度",items:[["Juju Might","攻擊強度 +40"],["Winterfall Firewater","攻擊強度 +35"],["Distilled Firewater","攻擊強度 +35"]]},
+{group:"法術強度",items:[["Greater Arcane Elixir","法術強度 +35"],["Arcane Elixir","法術強度 +20"],["Lesser Arcane Elixir","法術強度 +15"],["Minor Arcane Elixir","法術強度 +5"]]},
+{group:"治療效果",items:[["Greater Cleric's Elixir","治療效果提高"]]},
+{group:"智力",items:[["Elixir of Greater Intellect","智力 +25"],["Elixir of Intellect","智力 +10"],["Elixir of Lesser Intellect","智力 +6"]]},
+{group:"精神",items:[["Elixir of Greater Spirit","精神 +25"]]},
+{group:"生命上限",items:[["Elixir of the Phalanx","生命上限與護甲提高"],["Elixir of Greater Fortitude","生命上限提高"],["Elixir of Fortitude","生命上限提高"],["Elixir of Lesser Fortitude","生命上限提高"],["Elixir of Minor Fortitude","生命上限提高"]]},
+{group:"護甲",items:[["Elixir of the Phalanx","生命上限與護甲提高"],["Elixir of Greater Defense","護甲提高"]]},
+{group:"法力恢復",items:[["Greater Mageblood Elixir","每 5 秒恢復法力"],["Mageblood Elixir","每 5 秒恢復法力"],["Lesser Mageblood Elixir","每 5 秒恢復法力"],["Minor Mageblood Elixir","每 5 秒恢復法力"],["Elixir of Wicked Regeneration","法力與生命恢復；與 Troll's Blood Elixir 衝突"]]},
+{group:"生命恢復",items:[["Troll's Blood Elixir","每 5 秒恢復生命"],["Elixir of Wicked Regeneration","法力與生命恢復；與 Troll's Blood Elixir 衝突"]]},
+{group:"物理傷害",items:[["Elixir of Minor Force","物理傷害提高"],["Bogling Root","物理傷害提高"]]},
+{group:"使敵人受到傷害提高",items:[["Gift of Arthas","使目標受到的物理傷害提高"]]},
+{group:"法術屬性傷害",items:[["Elixir of Shadow Power","暗影法術傷害提高"],["Elixir of Nature Power","自然法術傷害提高"],["Elixir of Fire Power","火焰法術傷害提高"],["Elixir of Holy Power","神聖法術傷害提高"],["Elixir of Frost Power","冰霜法術傷害提高"]]}
 ];
-const elixirRoot=document.createElement('section');elixirRoot.className='group';elixirRoot.innerHTML='<h2>藥劑效果分類 <span style="color:#91c9ef;font-size:13px;font-weight:400">· 依增益屬性整理</span></h2><p style="margin:-6px 0 14px">同一瓶藥劑可能同時出現在多種屬性標籤中；搜尋可查名稱或效果。這裡整理的是藥劑／精煉藥劑，不含一般瞬發治療藥水。</p><div id="elixirGroups"></div>';
+const elixirRoot=document.createElement('section');elixirRoot.className='group';elixirRoot.innerHTML='<h2>藥劑效果分類 <span style="color:#91c9ef;font-size:13px;font-weight:400">· 依增益屬性整理</span></h2><p style="margin:-6px 0 14px">同一瓶藥劑可能同時出現在多種屬性標籤中；搜尋可查名稱或效果。依 Wowhead《Consumables for Raiding Overview》列出的 WoW: Forever 藥劑效果分類；同一藥劑可能出現在多個分類，因為它同時提供多種效果。名稱保留英文以方便直接查 Wowhead。</p><div id="elixirGroups"></div>';
 document.querySelector('#groups').after(elixirRoot);
 const eg=document.querySelector('#elixirGroups');
-elixirGroups.forEach((g,gi)=>{const sec=document.createElement('section');sec.className='group';sec.innerHTML='<h2>'+g.group+' <span style="color:#91c9ef;font-size:13px;font-weight:400">· '+g.items.length+' 種</span></h2><div class="grid"></div>';const grid=sec.querySelector('.grid');g.items.forEach((it,ii)=>{const card=document.createElement('article');card.className='item';card.dataset.search=(it[0]+' '+it[1]+' '+g.group).toLowerCase();card.innerHTML='<div class="itemtop"><span class="name">'+it[0]+'</span><span class="cat">藥劑</span></div><div class="recipes"><div class="recipe"><div><strong>'+it[1]+'</strong><span class="req">需求等級 '+it[2]+'</span></div><a href="'+wow(it[0])+'" target="_blank" rel="noopener">查物品 ↗</a></div></div>';grid.append(card);});eg.append(sec);});
+elixirGroups.forEach((g,gi)=>{const sec=document.createElement('section');sec.className='group';sec.innerHTML='<h2>'+g.group+' <span style="color:#91c9ef;font-size:13px;font-weight:400">· '+g.items.length+' 種</span></h2><div class="grid"></div>';const grid=sec.querySelector('.grid');g.items.forEach((it,ii)=>{const card=document.createElement('article');card.className='item';card.dataset.search=(it[0]+' '+it[1]+' '+g.group).toLowerCase();card.innerHTML='<div class="itemtop"><span class="name">'+it[0]+'</span><span class="cat">藥劑</span></div><div class="recipes"><div class="recipe"><div><strong>'+it[1]+'</strong><span class="req"></span></div><a href="'+wow(it[0])+'" target="_blank" rel="noopener">查物品 ↗</a></div></div>';grid.append(card);});eg.append(sec);});
 
 const cards=[...document.querySelectorAll('.item')];
 function update(){const tracked=cards.filter(c=>c.querySelector('input'));const n=tracked.filter(c=>c.querySelector('input').checked).length;document.querySelector('#count').textContent='已收集 '+n+' / '+tracked.length;const p=Math.round(n/cards.length*100);document.querySelector('#pct').textContent=p+'%';document.querySelector('#bar').style.width=p+'%'}
