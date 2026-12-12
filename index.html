@@ -116,7 +116,7 @@ const alchemyGroups = [
 {group:"自然傷害",items:[["Elixir of Nature Power","提高自然法術傷害"]]},
 {group:"精煉藥劑",items:[["Flask of the Titans","提高生命上限"],["Flask of Supreme Power","提高法術傷害"],["Flask of Distilled Wisdom","提高智力"],["Flask of Chromatic Resistance","提高所有魔法抗性"],["Flask of Petrification","石化／防禦效果"],["Flask of Natural Accuracy","耐力 +30、團隊副本內提高命中"],["Flask of Natural Aggression","耐力 +30、團隊副本內暴擊 +2%"],["Flask of Natural Precision","耐力 +30、團隊副本內提高熟練"],["Flask of Natural Swiftness","耐力 +30、團隊副本內急速 +2%"]]},
 {group:"法術傷害藥水",items:[["Major Spellblasting Potion","爆發法術傷害"]]},
-{group:"攻擊強度／怒氣",items:[["Major Frenzy Potion","攻擊強度爆發"],["Mighty Rage Potion","怒氣提高"],]},
+{group:"攻擊強度／怒氣",items:[["Major Frenzy Potion","攻擊強度爆發"],["Mighty Rage Potion","怒氣提高"],["Great Rage Potion","怒氣提高"]]},
 {group:"傷害藥水",items:[["Caustic Smog Potion","範圍傷害"],["Potion of Venomous Blood","傷害效果"],["Dragonfire Potion","火焰傷害"]]},
 {group:"特定敵人增傷",items:[["Potion of Demon Slaying","對惡魔增傷"],["Potion of Beast Slaying","對野獸增傷"]]},
 {group:"生命恢復",items:[,["Major Discolored Healing Potion","恢復生命"],,,]},
@@ -128,7 +128,7 @@ const alchemyGroups = [
 {group:"自然抗性",items:[["Greater Nature Protection Potion","吸收自然傷害"],["Nature Protection Potion","吸收自然傷害"]]},
 {group:"暗影抗性",items:[["Greater Shadow Protection Potion","吸收暗影傷害"],["Shadow Protection Potion","吸收暗影傷害"]]},
 {group:"秘法／神聖抗性",items:[["Greater Arcane Protection Potion","吸收秘法傷害"],["Arcane Protection Potion","吸收秘法傷害"],["Greater Holy Protection Potion","吸收神聖傷害"],["Holy Protection Potion","吸收神聖傷害"]]},
-{group:"功能／控制免疫",items:[["Limited Invulnerability Potion","短時間免疫物理攻擊"],["Swiftness Potion","提高移動速度"],["Free Action Potion","免疫昏迷、定身與減速"],["Living Action Potion","解除並短暫免疫控制"],,,["Dreamless Sleep Potion","沉睡恢復生命與法力"],["Restorative Potion","解除多種負面效果"],,["Swim Speed Potion","提高游泳速度"],["Potion of Elemental Purging","元素特殊效果"],]}
+{group:"功能／控制免疫",items:[["Limited Invulnerability Potion","短時間免疫物理攻擊"],["Swiftness Potion","提高移動速度"],["Free Action Potion","免疫昏迷、定身與減速"],["Living Action Potion","解除並短暫免疫控制"],["Invisibility Potion","隱形"],["Lesser Invisibility Potion","短暫隱形"],["Dreamless Sleep Potion","沉睡恢復生命與法力"],["Restorative Potion","解除多種負面效果"],["Swim Speed Potion","提高游泳速度"],["Potion of Elemental Purging","元素特殊效果"]]}
 ];
 
 // 中文名稱與材料：配方依 WoW Forever 客戶端資料整理；材料名稱使用繁體中文
@@ -151,7 +151,7 @@ const alchemyInfo={
 "Elixir of Lesser Fortitude":["次級堅韌藥劑","野鋼花 ×1、金棘草 ×1、鉛瓶 ×1"],
 "Elixir of Minor Fortitude":["初級堅韌藥劑","地根草 ×2、寧神花 ×1、空瓶 ×1"],
 "Elixir of Greater Defense":["強效防禦藥劑","石鱗魚油 ×2、太陽草 ×1、水晶瓶 ×1"],
-"Elixir of Minor Force":["初級力量藥劑","銀葉草 ×1、空瓶 ×1"],
+"Elixir of Minor Force":["初級蠻力藥劑","銀葉草 ×1、空瓶 ×1"],
 "Gift of Arthas":["阿薩斯的禮物","阿薩斯之淚 ×1、盲目草 ×1、水晶瓶 ×1"],
 "Elixir of Fire Power":["火焰之力藥劑","火焰之油 ×2、皇血草 ×1、鉛瓶 ×1"],
 "Elixir of Holy Power":["神聖之力藥劑","火焰之油 ×3、火焰花 ×3、水晶瓶 ×1"],
@@ -218,7 +218,10 @@ const alchemyInfo={
 "Swim Speed Potion":["速游藥水","雨燕草 ×1、黑口魚油 ×1、空瓶 ×1"],
 "Potion of Elemental Purging":["元素淨化藥水","火焰花 ×2、冬刺草 ×2、水晶瓶 ×1"],
 "Greater Fire Protection Potion":["強效火焰防護藥水","元素之火 ×1、夢葉草 ×1、水晶瓶 ×1"],
-"Greater Frost Protection Potion":["強效冰霜防護藥水","元素之水 ×1、夢葉草 ×1、水晶瓶 ×1"]
+"Greater Frost Protection Potion":["強效冰霜防護藥水","元素之水 ×1、夢葉草 ×1、水晶瓶 ×1"],
+"Great Rage Potion":["強效怒氣藥水","大型尖牙 ×1、皇血草 ×1、鉛瓶 ×1"],
+"Invisibility Potion":["隱形藥水","幽靈菇 ×1、太陽草 ×1、水晶瓶 ×1"],
+"Lesser Invisibility Potion":["次級隱形藥水","枯葉草 ×1、野鋼花 ×1、鉛瓶 ×1"]
 };
 
 function renderConsumables(title,desc,groups,kind){
