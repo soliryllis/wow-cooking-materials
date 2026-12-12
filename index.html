@@ -10,11 +10,11 @@ main{max-width:1050px;margin:auto}header{margin-bottom:24px}.eyebrow{color:var(-
 footer{margin-top:28px;color:var(--muted);font-size:12px}footer a{color:var(--blue)}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){body{padding:22px 12px 44px}.grid{grid-template-columns:1fr}.item{padding:13px}}
 </style></head><body><main>
-<header><div class="eyebrow">WORLD OF WARCRAFT · THE FOREVER ERA</div><h1>烹飪材料與對應食譜</h1><p>依肉類、海鮮、魚類分區整理。勾選材料可追蹤收集進度，每道食譜都能點開查詢。</p></header>
-<div class="tools"><input id="search" type="search" placeholder="搜尋材料或食譜…"><button id="reset">清除勾選</button><a class="source" href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead 烹飪技能 ↗</a></div>
+<header><div class="eyebrow">WORLD OF WARCRAFT · THE FOREVER ERA</div><h1>WoW 消耗品清單</h1><p>分成烹飪與鍊金，依力量、敏捷、智力等實際增益效果分類；原有材料收集清單保留。</p></header>
+<div class="tools"><input id="search" type="search" placeholder="搜尋物品、食譜或屬性…"><button id="reset">清除勾選</button><a class="source" href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead 烹飪技能 ↗</a></div>
 <div class="progress"><span id="count">已收集 0 / 13</span><span id="pct">0%</span></div><div class="track"><div class="bar" id="bar"></div></div>
 <div id="groups"></div>
-<footer>食譜與 Well Fed 效果依 WoW Forever 2026/12/4 烹飪指南整理；食物效果需坐下連續進食 10 秒取得，通常持續 15 分鐘。部分配方可能需要鐵製烤爐。<br>資料參考：<a href="https://classicwowforever.com/professions/cooking/" target="_blank" rel="noopener">WoW Forever 烹飪指南（食物效果與配方）</a>、<a href="https://theforeverera.com/zh-tw/recipes/cooking/" target="_blank" rel="noopener">The Forever Era 全部烹飪配方</a>、<a href="https://theforeverera.com/zh-tw/guides/professions/cooking/" target="_blank" rel="noopener">烹飪 1–300 指南</a>、<a href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead Forever</a>。</footer>
+<footer>烹飪與鍊金增益清單依 Wowhead WoW: Forever 消耗品指南整理；食物清單排除物品等級低於 15 者，效果與版本以 Wowhead／遊戲內為準。<br>資料參考：<a href="https://www.wowhead.com/forever/guide/consumables-elixirs-stacking-overview-guide" target="_blank" rel="noopener">Wowhead Forever 消耗品效果指南</a>、<a href="https://www.wowhead.com/forever/tw/items/consumables/food-and-drinks" target="_blank" rel="noopener">食物與飲料資料庫</a>、<a href="https://www.wowhead.com/forever/items/consumables/potions" target="_blank" rel="noopener">藥水資料庫</a>、<a href="https://theforeverera.com/zh-tw/recipes/cooking/" target="_blank" rel="noopener">The Forever Era 全部烹飪配方</a>、<a href="https://theforeverera.com/zh-tw/guides/professions/cooking/" target="_blank" rel="noopener">烹飪 1–300 指南</a>、<a href="https://www.wowhead.com/forever/tw/skill=185/%E7%83%B9%E9%A3%AA" target="_blank" rel="noopener">Wowhead Forever</a>。</footer>
 </main>
 <script>
 const data=[
@@ -85,31 +85,73 @@ data.forEach((g,gi)=>{
  });groups.append(section);
 });
 
-// 藥劑依效果分類；同一藥劑可有多個屬性標籤
-const elixirGroups=[
-{group:"力量",items:[["Juju Power","力量 +30（與強效力量藥劑不疊加）"],["Elixir of Greater Strength","力量 +25"],["Elixir of the Grizzly","力量 +25、暴擊 +2%"]]},
+
+const cookingGroups = [
+{group:"耐力",items:[["Clam Linguine","耐力｜Well Fed"],["Savory Turtle Stew","耐力｜Well Fed"],["Rumsey Rum Black Label","耐力｜酒類"]]},
+{group:"力量",items:[["Bear Bruscitti","力量｜Well Fed"],["Steaming Stag Steak","力量｜Well Fed"],["Smoked Desert Dumplings","力量｜Well Fed"]]},
+{group:"敏捷／攻擊強度",items:[["Grilled Squid","敏捷"],["Mightfish Steak","攻擊強度"],["Poached Sunscale Salmon","攻擊強度"],["Swiftstrike Steak","敏捷"]]},
+{group:"智力",items:[["Soaring Pamplona","智力｜Well Fed"],["Bat Hachee","智力｜Well Fed"]]},
+{group:"精神",items:[["Wicked Smoothie","精神｜Well Fed"],["Kreeg's Stout Beatdown","精神｜酒類"]]},
+{group:"法術強度",items:[["Lobster Stew","法術強度｜Well Fed"],["Baked Salmon","法術強度｜Well Fed"]]},
+{group:"治療效果",items:[["Sage's Tea","治療效果｜Well Fed"]]},
+{group:"特殊／恢復",items:[["Dragonbreath Chili","獨立觸發火焰傷害，可與 Well Fed 並存"],["Alterac Manna Biscuit","法力恢復食物"]]}
+];
+const alchemyGroups = [
+{group:"力量",items:[["Juju Power","力量 +30"],["Elixir of Greater Strength","力量 +25"],["Elixir of the Grizzly","力量 +25、暴擊 +2%"]]},
 {group:"敏捷",items:[["Elixir of the Mongoose","敏捷 +25、暴擊 +2%"],["Elixir of Greater Agility","敏捷 +25"],["Elixir of Cunning","敏捷 +25"]]},
-{group:"暴擊率 +2%",items:[["Elixir of the Mongoose","敏捷 +25、暴擊 +2%"],["Elixir of the Grizzly","力量 +25、暴擊 +2%"],["Elixir of the Owl","智力 +25、暴擊 +2%"],["Elixir of Sages","智力 +18、精神 +18、暴擊 +2%"],["Elixir of the Whale","耐力 +18、精神 +18、暴擊 +2%"]]},
+{group:"智力",items:[["Elixir of Greater Intellect","智力 +25"],["Elixir of Intellect","智力 +10"],["Elixir of Lesser Intellect","智力 +6"],["Elixir of the Owl","智力 +18、精神 +18、暴擊 +2%"]]},
+{group:"精神",items:[["Elixir of Greater Spirit","精神 +25"],["Elixir of Sages","智力 +18、精神 +18、暴擊 +2%"]]},
+{group:"耐力／生命上限",items:[["Elixir of the Whale","耐力 +18、精神 +18、暴擊 +2%"],["Elixir of the Phalanx","生命上限與護甲"],["Elixir of Greater Fortitude","生命上限"],["Elixir of Fortitude","生命上限"],["Elixir of Lesser Fortitude","生命上限"],["Elixir of Minor Fortitude","生命上限"]]},
+{group:"暴擊率",items:[["Elixir of the Mongoose","暴擊 +2%"],["Elixir of the Grizzly","暴擊 +2%"],["Elixir of the Owl","暴擊 +2%"],["Elixir of Sages","暴擊 +2%"],["Elixir of the Whale","暴擊 +2%"]]},
 {group:"攻擊強度",items:[["Juju Might","攻擊強度 +40"],["Winterfall Firewater","攻擊強度 +35"],["Distilled Firewater","攻擊強度 +35"]]},
 {group:"法術強度",items:[["Greater Arcane Elixir","法術強度 +35"],["Arcane Elixir","法術強度 +20"],["Lesser Arcane Elixir","法術強度 +15"],["Minor Arcane Elixir","法術強度 +5"]]},
 {group:"治療效果",items:[["Greater Cleric's Elixir","治療效果提高"]]},
-{group:"智力",items:[["Elixir of Greater Intellect","智力 +25"],["Elixir of Intellect","智力 +10"],["Elixir of Lesser Intellect","智力 +6"]]},
-{group:"精神",items:[["Elixir of Greater Spirit","精神 +25"]]},
-{group:"生命上限",items:[["Elixir of the Phalanx","生命上限與護甲提高"],["Elixir of Greater Fortitude","生命上限提高"],["Elixir of Fortitude","生命上限提高"],["Elixir of Lesser Fortitude","生命上限提高"],["Elixir of Minor Fortitude","生命上限提高"]]},
-{group:"護甲",items:[["Elixir of the Phalanx","生命上限與護甲提高"],["Elixir of Greater Defense","護甲提高"]]},
-{group:"法力恢復",items:[["Greater Mageblood Elixir","每 5 秒恢復法力"],["Mageblood Elixir","每 5 秒恢復法力"],["Lesser Mageblood Elixir","每 5 秒恢復法力"],["Minor Mageblood Elixir","每 5 秒恢復法力"],["Elixir of Wicked Regeneration","法力與生命恢復；與 Troll's Blood Elixir 衝突"]]},
-{group:"生命恢復",items:[["Troll's Blood Elixir","每 5 秒恢復生命"],["Elixir of Wicked Regeneration","法力與生命恢復；與 Troll's Blood Elixir 衝突"]]},
-{group:"物理傷害",items:[["Elixir of Minor Force","物理傷害提高"],["Bogling Root","物理傷害提高"]]},
-{group:"使敵人受到傷害提高",items:[["Gift of Arthas","使目標受到的物理傷害提高"]]},
-{group:"法術屬性傷害",items:[["Elixir of Shadow Power","暗影法術傷害提高"],["Elixir of Nature Power","自然法術傷害提高"],["Elixir of Fire Power","火焰法術傷害提高"],["Elixir of Holy Power","神聖法術傷害提高"],["Elixir of Frost Power","冰霜法術傷害提高"]]}
+{group:"法力恢復",items:[["Greater Mageblood Elixir","每 5 秒恢復法力"],["Mageblood Elixir","每 5 秒恢復法力"],["Lesser Mageblood Elixir","每 5 秒恢復法力"],["Minor Mageblood Elixir","每 5 秒恢復法力"],["Elixir of Wicked Regeneration","每 5 秒恢復法力與生命"]]},
+{group:"生命恢復",items:[["Troll's Blood Elixir","每 5 秒恢復生命"],["Elixir of Wicked Regeneration","每 5 秒恢復法力與生命"]]},
+{group:"護甲",items:[["Elixir of the Phalanx","生命上限與護甲"],["Elixir of Greater Defense","護甲提高"]]},
+{group:"物理傷害",items:[["Elixir of Minor Force","提高物理傷害"],["Bogling Root","提高物理傷害"],["Gift of Arthas","提高敵人受到的物理傷害"]]},
+{group:"火焰／神聖傷害",items:[["Elixir of Fire Power","提高火焰法術傷害"],["Elixir of Holy Power","提高神聖法術傷害"]]},
+{group:"冰霜傷害",items:[["Elixir of Frost Power","提高冰霜法術傷害"]]},
+{group:"暗影傷害",items:[["Elixir of Shadow Power","提高暗影法術傷害"]]},
+{group:"自然傷害",items:[["Elixir of Nature Power","提高自然法術傷害"]]},
+{group:"精煉藥劑",items:[["Flask of the Titans","提高生命上限"],["Flask of Supreme Power","提高法術傷害"],["Flask of Distilled Wisdom","提高智力"],["Flask of Chromatic Resistance","提高所有魔法抗性"],["Flask of Petrification","石化／防禦效果"],["Flask of Natural Accuracy","耐力 +30、團隊副本內提高命中"],["Flask of Natural Aggression","耐力 +30、團隊副本內暴擊 +2%"],["Flask of Natural Precision","耐力 +30、團隊副本內提高熟練"],["Flask of Natural Swiftness","耐力 +30、團隊副本內急速 +2%"]]},
+{group:"法術傷害藥水",items:[["Major Spellblasting Potion","爆發法術傷害"]]},
+{group:"攻擊強度／怒氣",items:[["Major Frenzy Potion","攻擊強度爆發"],["Mighty Rage Potion","怒氣提高"],["Great Rage Potion","怒氣提高"]]},
+{group:"傷害藥水",items:[["Caustic Smog Potion","範圍傷害"],["Potion of Venomous Blood","傷害效果"],["Dragonfire Potion","火焰傷害"]]},
+{group:"特定敵人增傷",items:[["Potion of Demon Slaying","對惡魔增傷"],["Potion of Beast Slaying","對野獸增傷"]]},
+{group:"生命恢復",items:[["Major Healing Potion","恢復生命"],["Major Discolored Healing Potion","恢復生命"],["Greater Healing Potion","恢復生命"],["Superior Healing Potion","恢復生命"],["Healing Potion","恢復生命"]]},
+{group:"治療效果",items:[["Major Mender's Potion","治療效果增益"]]},
+{group:"法力恢復",items:[["Major Mana Potion","恢復法力"],["Superior Mana Potion","恢復法力"],["Greater Mana Potion","恢復法力"],["Mana Potion","恢復法力"],["Minor Mana Potion","恢復法力"],["Lesser Mana Potion","恢復法力"],["Major Rejuvenation Potion","同時恢復生命與法力"]]},
+{group:"護甲",items:[["Greater Stoneshield Potion","大幅提高護甲"]]},
+{group:"火焰抗性",items:[["Greater Fire Protection Potion","吸收火焰傷害"],["Fire Protection Potion","吸收火焰傷害"]]},
+{group:"冰霜抗性",items:[["Greater Frost Protection Potion","吸收冰霜傷害"],["Frost Protection Potion","吸收冰霜傷害"]]},
+{group:"自然抗性",items:[["Greater Nature Protection Potion","吸收自然傷害"],["Nature Protection Potion","吸收自然傷害"]]},
+{group:"暗影抗性",items:[["Greater Shadow Protection Potion","吸收暗影傷害"],["Shadow Protection Potion","吸收暗影傷害"]]},
+{group:"秘法／神聖抗性",items:[["Greater Arcane Protection Potion","吸收秘法傷害"],["Arcane Protection Potion","吸收秘法傷害"],["Greater Holy Protection Potion","吸收神聖傷害"],["Holy Protection Potion","吸收神聖傷害"]]},
+{group:"功能／控制免疫",items:[["Limited Invulnerability Potion","短時間免疫物理攻擊"],["Swiftness Potion","提高移動速度"],["Free Action Potion","免疫昏迷、定身與減速"],["Living Action Potion","解除並短暫免疫控制"],["Invisibility Potion","隱形"],["Lesser Invisibility Potion","短暫隱形"],["Dreamless Sleep Potion","沉睡恢復生命與法力"],["Restorative Potion","解除多種負面效果"],["Purification Potion","解除毒素／疾病等效果"],["Swim Speed Potion","提高游泳速度"],["Potion of Elemental Purging","元素特殊效果"],["Potion of Winterspring Shrouding","特殊隱蔽效果"]]}
 ];
-const elixirRoot=document.createElement('section');elixirRoot.className='group';elixirRoot.innerHTML='<h2>藥劑效果分類 <span style="color:#91c9ef;font-size:13px;font-weight:400">· 依增益屬性整理</span></h2><p style="margin:-6px 0 14px">同一瓶藥劑可能同時出現在多種屬性標籤中；搜尋可查名稱或效果。依 Wowhead《Consumables for Raiding Overview》列出的 WoW: Forever 藥劑效果分類；同一藥劑可能出現在多個分類，因為它同時提供多種效果。名稱保留英文以方便直接查 Wowhead。</p><div id="elixirGroups"></div>';
-document.querySelector('#groups').after(elixirRoot);
-const eg=document.querySelector('#elixirGroups');
-elixirGroups.forEach((g,gi)=>{const sec=document.createElement('section');sec.className='group';sec.innerHTML='<h2>'+g.group+' <span style="color:#91c9ef;font-size:13px;font-weight:400">· '+g.items.length+' 種</span></h2><div class="grid"></div>';const grid=sec.querySelector('.grid');g.items.forEach((it,ii)=>{const card=document.createElement('article');card.className='item';card.dataset.search=(it[0]+' '+it[1]+' '+g.group).toLowerCase();card.innerHTML='<div class="itemtop"><span class="name">'+it[0]+'</span><span class="cat">藥劑</span></div><div class="recipes"><div class="recipe"><div><strong>'+it[1]+'</strong><span class="req"></span></div><a href="'+wow(it[0])+'" target="_blank" rel="noopener">查物品 ↗</a></div></div>';grid.append(card);});eg.append(sec);});
-
+function renderConsumables(title,desc,groups,kind){
+ const root=document.createElement('section');root.className='group';
+ root.innerHTML='<h2>'+title+'</h2><p style="margin:-6px 0 14px;color:var(--muted)">'+desc+'</p><div class="consumableGroups"></div>';
+ const holder=root.querySelector('.consumableGroups');
+ groups.forEach(g=>{
+  const sec=document.createElement('section');sec.className='group';
+  sec.innerHTML='<h2>'+g.group+' <span style="color:#91c9ef;font-size:13px;font-weight:400">· '+g.items.length+' 種</span></h2><div class="grid"></div>';
+  const grid=sec.querySelector('.grid');
+  g.items.forEach(it=>{
+   const card=document.createElement('article');card.className='item';
+   card.dataset.search=(it[0]+' '+it[1]+' '+g.group+' '+kind).toLowerCase();
+   card.innerHTML='<div class="itemtop"><span class="name">'+it[0]+'</span><span class="cat">'+kind+'</span></div><div class="recipes"><div class="recipe"><div><strong>'+it[1]+'</strong></div><a href="'+wow(it[0])+'" target="_blank" rel="noopener">查 Wowhead ↗</a></div></div>';
+   grid.append(card);
+  });
+  holder.append(sec);
+ });
+ document.querySelector('#groups').after(root);
+}
+renderConsumables('烹飪｜增益食物與飲料','收錄有增益用途的食物與飲料；排除物品等級低於 15 的食物。',cookingGroups,'烹飪');
+renderConsumables('鍊金｜藥劑、藥水與精煉藥劑','依 Wowhead WoW: Forever 消耗品指南按效果分類；同一物品可能出現在多個標籤。',alchemyGroups,'鍊金');
 const cards=[...document.querySelectorAll('.item')];
-function update(){const tracked=cards.filter(c=>c.querySelector('input'));const n=tracked.filter(c=>c.querySelector('input').checked).length;document.querySelector('#count').textContent='已收集 '+n+' / '+tracked.length;const p=Math.round(n/cards.length*100);document.querySelector('#pct').textContent=p+'%';document.querySelector('#bar').style.width=p+'%'}
+function update(){const tracked=cards.filter(c=>c.querySelector('input'));const n=tracked.filter(c=>c.querySelector('input').checked).length;document.querySelector('#count').textContent='已收集 '+n+' / '+tracked.length;const p=Math.round(n/(tracked.length||1)*100);document.querySelector('#pct').textContent=p+'%';document.querySelector('#bar').style.width=p+'%'}
 document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!c.dataset.search.includes(q))});
 document.querySelector('#reset').addEventListener('click',()=>{cards.forEach(c=>{const cb=c.querySelector('input');if(cb){cb.checked=false;c.classList.remove('done');localStorage.removeItem('wow-cook-'+c.querySelector('.name').textContent)}});update()});update();
 </script></body></html>
