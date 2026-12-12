@@ -151,7 +151,7 @@ const alchemyInfo={
 "Elixir of Lesser Fortitude":["次級堅韌藥劑","野鋼花 ×1、金棘草 ×1、鉛瓶 ×1"],
 "Elixir of Minor Fortitude":["初級堅韌藥劑","地根草 ×2、寧神花 ×1、空瓶 ×1"],
 "Elixir of Greater Defense":["強效防禦藥劑","石鱗魚油 ×2、太陽草 ×1、水晶瓶 ×1"],
-"Elixir of Minor Force":["初級蠻力藥劑","銀葉草 ×1、空瓶 ×1"],
+"Elixir of Minor Force":["初級力量藥劑","銀葉草 ×1、空瓶 ×1"],
 "Gift of Arthas":["阿薩斯的禮物","阿薩斯之淚 ×1、盲目草 ×1、水晶瓶 ×1"],
 "Elixir of Fire Power":["火焰之力藥劑","火焰之油 ×2、皇血草 ×1、鉛瓶 ×1"],
 "Elixir of Holy Power":["神聖之力藥劑","火焰之油 ×3、火焰花 ×3、水晶瓶 ×1"],
@@ -189,13 +189,13 @@ const alchemyInfo={
 "Potion of Beast Slaying":["屠獸藥劑","格羅姆之血 ×2、瘟疫花 ×2、灌魔之瓶 ×1"],
 "Major Discolored Healing Potion":["極效變色治療藥水","水晶瓶 ×1、瘟疫花 ×1、魚人眼球 ×1"],
 "Major Mender's Potion":["極效治療藥水","夢葉草 ×3、太陽草 ×1、灌魔之瓶 ×1"],
-"Major Mana Potion":["極效法力藥水","夢葉草 ×2、冰蓋草 ×2、灌魔之瓶 ×1"],
+"Major Mana Potion":["極效法力藥水","夢葉草 ×3、冰蓋草 ×2、水晶瓶 ×1"],
 "Superior Mana Potion":["特效法力藥水","太陽草 ×2、盲目草 ×2、水晶瓶 ×1"],
-"Greater Mana Potion":["強效法力藥水","太陽草 ×1、盲目草 ×1、水晶瓶 ×1"],
+"Greater Mana Potion":["強效法力藥水","卡德加的鬍鬚 ×1、金棘草 ×1、鉛瓶 ×1"],
 "Mana Potion":["法力藥水","荊棘藻 ×1、皇血草 ×1、鉛瓶 ×1"],
 "Minor Mana Potion":["初級法力藥水","魔皇草 ×1、寧神花 ×1、空瓶 ×1"],
 "Lesser Mana Potion":["次級法力藥水","魔皇草 ×1、荊棘藻 ×1、空瓶 ×1"],
-"Major Rejuvenation Potion":["極效活力藥水","黑蓮花 ×1、夢葉草 ×1、冰蓋草 ×1、水晶瓶 ×1"],
+"Major Rejuvenation Potion":["極效活力藥水","野性之心 ×1、黃金參 ×4、夢葉草 ×4、灌魔之瓶 ×1"],
 "Greater Stoneshield Potion":["強效石盾藥水","石鱗魚油 ×3、瑟銀礦 ×1、水晶瓶 ×1"],
 "Greater Fire Protection Potion":["強效火焰防護藥水","元素之火 ×1、夢葉草 ×1、水晶瓶 ×1"],
 "Fire Protection Potion":["火焰防護藥水","小火焰之囊 ×1、火焰之油 ×1、鉛瓶 ×1"],
@@ -241,7 +241,7 @@ function renderConsumables(title,desc,groups,kind){
  document.querySelector('#groups').after(root);
 }
 renderConsumables('烹飪｜增益食物與飲料','收錄有增益用途的食物與飲料；排除物品等級低於 15 的食物。',cookingGroups,'烹飪');
-renderConsumables('鍊金｜藥劑、藥水與精煉藥劑','藥劑名稱與材料均以繁體中文顯示，括號保留英文原名方便搜尋；依 WoW: Forever 鍊金配方資料整理。同一物品可能出現在多個效果標籤。',alchemyGroups,'鍊金');
+renderConsumables('鍊金｜藥劑、藥水與精煉藥劑','藥劑名稱與材料均以繁體中文顯示，英文原名保留在副標方便搜尋；配方依 WoW: Forever 客戶端資料整理。同一物品可能出現在多個效果標籤。一般治療藥水在 Forever 改由急救製作，因此不列在鍊金區。',alchemyGroups,'鍊金');
 const cards=[...document.querySelectorAll('.item')];
 function update(){const tracked=cards.filter(c=>c.querySelector('input'));const n=tracked.filter(c=>c.querySelector('input').checked).length;document.querySelector('#count').textContent='已收集 '+n+' / '+tracked.length;const p=Math.round(n/(tracked.length||1)*100);document.querySelector('#pct').textContent=p+'%';document.querySelector('#bar').style.width=p+'%'}
 document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!c.dataset.search.includes(q))});
